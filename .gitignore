@@ -2,3 +2,5 @@
 __pycache__/
 .ipynb_checkpoints/
 preparation_entretien/
+.env
+.streamlit/secrets.toml

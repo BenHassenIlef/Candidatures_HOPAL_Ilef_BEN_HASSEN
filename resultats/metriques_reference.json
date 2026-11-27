@@ -1,0 +1,12 @@
+{
+  "modèle": "Inductive Miner infrequent (seuil 0.2)",
+  "fitness": 0.9944,
+  "traces conformes (%)": 94.0,
+  "précision": 1.0,
+  "F-mesure": 0.9972,
+  "généralisation": 0.9586,
+  "simplicité": 0.6889,
+  "transitions": 18,
+  "transitions invisibles": 6,
+  "places": 13
+}

@@ -1,0 +1,2 @@
+modèle;fitness;traces conformes (%);précision;F-mesure;généralisation;simplicité;transitions;transitions invisibles;places
+Inductive Miner infrequent (seuil 0.2);0.9944;94.0;1.0;0.9972;0.9586;0.6889;18;6;13
