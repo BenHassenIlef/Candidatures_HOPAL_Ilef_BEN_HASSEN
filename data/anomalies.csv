@@ -1,0 +1,14 @@
+anomalie;lignes;traitement;raison
+Doublons exacts;263;suppression;Artefact d'extraction : fausses boucles et fréquences gonflées
+Espaces en fin de sejour_id;40;correction;Un même séjour serait compté comme deux cas
+Espaces en fin de libellé d'activité;39;correction;Une même activité serait comptée deux fois
+Libellés d'activité non harmonisés;420;correction;Synonymes, casse, abréviations : chaque variante deviendrait une fausse activité
+Événements TEST_SYSTEME;12;suppression;Tests du SIH, pas un acte du parcours patient
+Dates au format JJ/MM/AAAA hh:mm;407;correction;Même information dans un autre format : conversion explicite
+Horodatage vide : enregistrement accueil;28;correction (imputation);Toujours 1re activité : position connue, sinon trace sans début
+Horodatage vide : activité de fin;29;correction (imputation);Toujours dernière activité : position connue, sinon séjour sans fin
+Horodatage vide : autres activités;146;suppression;Position dans la trace impossible à déduire sans inventer une date
+Activité horodatée après la sortie;16;suppression;Cliniquement impossible (saisie tardive) : la fin doit rester la dernière activité
+Ressource vide;269;conservation (INCONNU);Inutile à la découverte du processus : l'événement reste valide
+ccmu vide;134;correction;Attribut du séjour, recopié depuis ses autres lignes (aucun conflit)
+Doublons cachés (révélés par la normalisation);8;suppression;Même séjour, activité et seconde : même événement saisi deux fois
