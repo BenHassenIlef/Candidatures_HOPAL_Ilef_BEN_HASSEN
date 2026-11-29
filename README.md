@@ -247,5 +247,4 @@ comptée à part.
   avec une clé gratuite) ; les versions de modèles évoluent (les réponses brutes sont conservées) ; le LLM reçoit la même
   information que l'algorithme, sans description en langage naturel.
 
-Analyse détaillée : [`rapport_projet_HOPAL.pdf`](rapport_projet_HOPAL.pdf).
 <!-- /RESULTATS_LLM -->
