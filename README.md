@@ -19,7 +19,6 @@ comparaison de LLM à l'aide d'une interface (tâche 3).
 | Tableau comparatif chiffré (fitness, précision, nombre d'erreurs…) | [`resultats/llm/comparaison_llm.csv`](resultats/llm/comparaison_llm.csv) et [Résultats et synthèse](#résultats-et-synthèse) |
 | Synthèse : quel LLM construit le modèle le plus fidèle au journal ? | [Résultats et synthèse](#résultats-et-synthèse) |
 | Exécution du début à la fin sans modification | [Installation](#installation) puis [Exécution](#exécution-depuis-la-racine-du-dépôt) |
-| Présentation de l'article (Kourani et al., 2024) | présentée lors de l'entretien |
 
 ### Commandes d'exécution (du début à la fin)
 
