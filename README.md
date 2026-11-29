@@ -14,7 +14,7 @@ comparaison de LLM à l'aide d'une interface (tâche 3).
 | Choix d'au moins deux LLM de familles ou de tailles différentes, justifié | [Choix des LLM](#choix-des-llm) |
 | Interface : (1) journal et modèle de référence avec fitness et précision, (2) interrogation d'un LLM en direct, (3) tableau d'indicateurs comparé à la référence | [`app/app.py`](app/app.py) (onglets 1, 2 et 3) · logique : [`app/hopal_llm.py`](app/hopal_llm.py) |
 | `requirements.txt` | [`requirements.txt`](requirements.txt) |
-| Commande pour lancer l'application | `streamlit run app/app.py` (voir [Exécution](#exécution-depuis-la-racine-du-dépôt)) |
+| Commande pour lancer l'application | `python -m streamlit run app/app.py` (voir [Exécution](#exécution-depuis-la-racine-du-dépôt)) |
 | Réponses obtenues pour chaque LLM | [`resultats/llm/runs/`](resultats/llm/runs/) : un fichier JSON par interrogation (prompt, réponses brutes, erreurs, arbre retenu, mesures) |
 | Tableau comparatif chiffré (fitness, précision, nombre d'erreurs…) | [`resultats/llm/comparaison_llm.csv`](resultats/llm/comparaison_llm.csv) et [Résultats et synthèse](#résultats-et-synthèse) |
 | Synthèse : quel LLM construit le modèle le plus fidèle au journal ? | [Résultats et synthèse](#résultats-et-synthèse) |
@@ -28,20 +28,22 @@ Depuis la racine du dépôt, avec Python 3.12+ et Graphviz installés (détails 
 # 1. Environnement
 python -m venv .venv
 .venv\Scripts\activate                  # Windows   (macOS / Linux : source .venv/bin/activate)
-pip install -r requirements.txt
-pip uninstall -y cvxopt                 # Windows seulement, si « DLL load failed » à l'import de pm4py
+python -m pip install -r requirements.txt
+# Windows seulement, si « DLL load failed » à l'import de pm4py (voir Installation) :
+#   python -m pip uninstall -y cvxopt
+#   python -m pip install lxml==6.1.3
 
 # 2. Tâche 1 : nettoyage du journal
-jupyter nbconvert --to notebook --execute --inplace notebook/tache1_nettoyage.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace notebook/tache1_nettoyage.ipynb
 
 # 3. Tâche 2 : modèle de référence
-jupyter nbconvert --to notebook --execute --inplace notebook/tache2_modele_reference.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace notebook/tache2_modele_reference.ipynb
 
 # 4. Tâche 3 : clé d'API Google AI Studio (gratuite)
 $env:GEMINI_API_KEY = "votre_cle"       # Windows PowerShell   (macOS / Linux : export GEMINI_API_KEY="votre_cle")
 
 # 5. Tâche 3 : l'interface
-streamlit run app/app.py
+python -m streamlit run app/app.py
 
 # 6. Tâche 3 : la campagne complète en ligne de commande (3 LLM × 3 répétitions)
 python scripts/campagne_llm.py
@@ -70,7 +72,6 @@ resultats/
   metriques_reference.*           ses métriques ; comparaison_seuils.csv
   llm/runs/*.json                 réponses de chaque LLM (prompt, réponses brutes, erreurs, arbre, mesures)
   llm/comparaison_llm.csv         tableau comparatif des LLM ; llm/detail_llm.csv : une ligne par interrogation
-
 requirements.txt
 ```
 
@@ -87,12 +88,13 @@ non installable par pip).
 
 python -m venv .venv
 # Windows : .venv\Scripts\activate        macOS / Linux : source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 > **Windows avec Smart App Control** : si `import pm4py` échoue avec « DLL load failed while importing blas »
 > ou une erreur liée à `cvxopt`, désinstaller cette dépendance optionnelle de pm4py (`pip uninstall -y cvxopt`) :
-> pm4py fonctionne sans elle.
+> pm4py fonctionne sans elle. Si le blocage concerne `lxml` (« DLL load failed while importing etree »), installer la
+> version utilisée pour ce projet : `python -m pip install lxml==6.1.3`.
 
 Pour la tâche 3, une clé d'API **Google AI Studio** (gratuite : https://aistudio.google.com) :
 
@@ -107,11 +109,11 @@ La clé peut aussi être saisie directement dans la barre latérale de l'applica
 
 ```bash
 # Tâche 1 puis tâche 2 (la tâche 2 lit le journal produit par la tâche 1)
-jupyter nbconvert --to notebook --execute --inplace notebook/tache1_nettoyage.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebook/tache2_modele_reference.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace notebook/tache1_nettoyage.ipynb
+python -m jupyter nbconvert --to notebook --execute --inplace notebook/tache2_modele_reference.ipynb
 
 # Tâche 3 : l'interface
-streamlit run app/app.py
+python -m streamlit run app/app.py
 
 # Tâche 3 : la campagne complète en ligne de commande (3 LLM × 3 répétitions)
 python scripts/campagne_llm.py
@@ -240,8 +242,8 @@ comptée à part.
 - **Conclusion.** Aucun LLM ne fait mieux que l'Inductive Miner, plus fidèle, déterministe et instantané. Avec les seules
   variantes du journal, un LLM récent peut retrouver le bon modèle, mais pas systématiquement ; son intérêt pour HOPAL
   est plutôt de compléter l'algorithme (expliquer le modèle, intégrer des connaissances médicales) que de le remplacer.
-- **Limites.** Un seul journal synthétique ; 3 répétitions ; trois modèles d'un même fournisseur (Pro inaccessible
-  avec une clé gratuite) ; les versions de modèles évoluent (les réponses brutes sont conservées) ; le LLM reçoit la même
+- **Limites.** Un seul journal synthétique ; 3 répétitions ; trois modèles d'un même fournisseur (Pro refusé
+  avec la clé gratuite utilisée) ; les versions de modèles évoluent (les réponses brutes sont conservées) ; le LLM reçoit la même
   information que l'algorithme, sans description en langage naturel.
 
 <!-- /RESULTATS_LLM -->
