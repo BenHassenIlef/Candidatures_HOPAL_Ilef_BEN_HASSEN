@@ -19,7 +19,6 @@ comparaison de LLM à l'aide d'une interface (tâche 3).
 | Tableau comparatif chiffré (fitness, précision, nombre d'erreurs…) | [`resultats/llm/comparaison_llm.csv`](resultats/llm/comparaison_llm.csv) et [Résultats et synthèse](#résultats-et-synthèse) |
 | Synthèse : quel LLM construit le modèle le plus fidèle au journal ? | [Résultats et synthèse](#résultats-et-synthèse) |
 | Exécution du début à la fin sans modification | [Installation](#installation) puis [Exécution](#exécution-depuis-la-racine-du-dépôt) |
-| Rapport complet du projet (démarche, résultats, synthèse) | [`rapport_projet_HOPAL.pdf`](rapport_projet_HOPAL.pdf) |
 | Présentation de l'article (Kourani et al., 2024) | présentée lors de l'entretien |
 
 ### Commandes d'exécution (du début à la fin)
@@ -72,8 +71,7 @@ resultats/
   metriques_reference.*           ses métriques ; comparaison_seuils.csv
   llm/runs/*.json                 réponses de chaque LLM (prompt, réponses brutes, erreurs, arbre, mesures)
   llm/comparaison_llm.csv         tableau comparatif des LLM ; llm/detail_llm.csv : une ligne par interrogation
-rapport_projet_HOPAL.pdf          rapport complet du projet (tâches 1 à 3, synthèse)
-rapport_tache2_modele_reference.pdf   rapport détaillé de la tâche 2
+
 requirements.txt
 ```
 
