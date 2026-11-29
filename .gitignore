@@ -4,3 +4,4 @@ __pycache__/
 preparation_entretien/
 .env
 .streamlit/secrets.toml
+.vscode/

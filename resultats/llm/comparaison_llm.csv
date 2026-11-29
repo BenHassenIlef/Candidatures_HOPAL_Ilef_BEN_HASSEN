@@ -1,0 +1,5 @@
+modèle;famille;interrogations;pannes API;modèles valides;erreurs (total);essais moyens;fitness;précision;F-mesure;généralisation;simplicité;transitions;durée moy. (s);tokens moy.
+Référence (Inductive Miner 0,2);algorithme;—;—;—;—;—;0.994;1.000;0.997;0.959;0.689;18;—;—
+gemini-3.8-flash;Gemini (propriétaire, Google);3;0;3/3;0;1.0;0.995 ± 0.000;0.939 ± 0.053;0.966 ± 0.027;0.959 ± 0.001;0.679 ± 0.008;17 ± 1;159.1;8090
+gemini-3.5-flash-lite;Gemini (propriétaire, Google);3;0;3/3;0;1.0;0.991 ± 0.000;0.515 ± 0.000;0.678 ± 0.000;0.899 ± 0.000;0.587 ± 0.000;23 ± 0;1.2;3296
+gemma-4-31b-it;Gemma (ouvert, Google);3;1;2/2;0;1.0;1.000 ± 0.000;0.538 ± 0.000;0.699 ± 0.000;0.941 ± 0.000;0.630 ± 0.000;21 ± 0;206.0;10138
